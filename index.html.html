@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Game PS3 - Eby PlayStation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050814;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.26) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 112, 243, 0.2) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 24px 14px 40px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding: 22px 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.5));
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      box-shadow: 0 0 30px rgba(124, 58, 237, 0.2);
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7c3aed, #a78bfa, #38bdf8);
+    }
+
+    .ps-symbols {
+      font-size: 0.9rem;
+      letter-spacing: 10px;
+      margin-bottom: 8px;
+      color: #a78bfa;
+      opacity: 0.9;
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #ffffff, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Kolom Pencarian */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(15, 23, 42, 0.8);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.28);
+    }
+
+    /* Grid Gambar Berjejer */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .game-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .game-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .game-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      aspect-ratio: 3 / 4;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .game-card:hover,
+    .game-card:active {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, 0.8);
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.32);
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .game-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(5, 8, 20, 0.96) 0%,
+        rgba(5, 8, 20, 0.55) 35%,
+        transparent 65%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+    }
+
+    .card-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      background: rgba(5, 8, 20, 0.78);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      padding: 3px 8px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-platform {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      color: #ede9fe;
+      background: rgba(124, 58, 237, 0.88);
+      border: 1px solid rgba(196, 181, 253, 0.65);
+      box-shadow: 0 0 10px rgba(124, 58, 237, 0.45);
+    }
+
+    .game-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="ps-symbols">△ ○ × □</div>
+      <h1>EBY PLAYSTATION</h1>
+      <p>Daftar Game PS3 Tersedia</p>
+    </header>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Cari judul game PS3... (misal: PES, GTA, NFS)"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="game-grid" id="gameList"></div>
+  </div>
+
+  <script>
+    // Tinggal ganti judul & file/link gambar cover game PS3 Anda di sini.
+    // Jika gambar disimpan di folder repo GitHub "img/", tulis: gambar: "img/pes2021.jpg"
+    const GAMES = [
+      { judul: "eFootball PES 2021 (Update)", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=PES+2021" },
+      { judul: "PES 2018 (Update)", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=PES+2018" },
+      { judul: "FIFA 19", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=FIFA+19" },
+      { judul: "GTA V", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=GTA+V" },
+      { judul: "GTA San Andreas", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=GTA+SA" },
+      { judul: "Need for Speed Rivals", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=NFS+RIVALS" },
+      { judul: "Need for Speed Most Wanted", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=NFS+MW" },
+      { judul: "Gran Turismo 6", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=GT+6" },
+      { judul: "Call of Duty: Black Ops II", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=COD+BO2" },
+      { judul: "Tekken Tag Tournament 2", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=TEKKEN+TT2" },
+      { judul: "Mortal Kombat Komplete", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=MK+KOMPLETE" },
+      { judul: "LEGO Marvel Super Heroes", gambar: "https://placehold.co/400x533/0f172a/a78bfa?text=LEGO+MARVEL" }
+    ];
+
+    const listEl = document.getElementById("gameList");
+    const searchEl = document.getElementById("searchInput");
+
+    function renderGames(filter = "") {
+      const q = filter.toLowerCase().trim();
+      const hasil = GAMES
+        .map((g, idx) => ({ ...g, nomor: idx + 1 }))
+        .filter(g => g.judul.toLowerCase().includes(q));
+
+      if (hasil.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Game "<strong>${filter}</strong>" tidak ditemukan.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = hasil.map(g => `
+        <div class="game-card">
+          <span class="card-num">${String(g.nomor).padStart(2, '0')}</span>
+          <span class="card-platform">PS3</span>
+          <img src="${g.gambar}" alt="${g.judul}" loading="lazy" />
+          <div class="card-overlay">
+            <div class="game-title">${g.judul}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", (e) => renderGames(e.target.value));
+    renderGames();
+  </script>
+</body>
+</html>
